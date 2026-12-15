@@ -1,0 +1,8 @@
+- **[[Home]]**
+- **Performance Optimization and Bug Hunting**
+  - [[Performance-Optimization-and-Bug-Hunting]]
+  - [[Performance-Optimization-and-Bug-Hunting-Run-Report]]
+  - 2026-12-15
+    - [[Performance-Expiry-and-Timeouts]]
+    - [[Bug-Hunting-Collections-and-Ranges]]
+    - [[Bug-Hunting-Test-Discovery]]

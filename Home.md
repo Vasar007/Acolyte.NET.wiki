@@ -1,1 +1,10 @@
 Welcome to the Acolyte.NET wiki!
+
+## Performance Optimization and Bug Hunting
+
+The review found lost dictionary entries, unnecessary timers and tests that passed even with a missing argument guard.
+
+- [[Performance-Optimization-and-Bug-Hunting]] groups the studies by date.
+- [[Performance-Optimization-and-Bug-Hunting-Run-Report]] lists the changes, tests and remaining questions.
+
+The [repository](https://github.com/Vasar007/Acolyte.NET) contains the source code and the current build instructions.

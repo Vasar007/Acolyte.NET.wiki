@@ -1,0 +1,20 @@
+# Performance Optimization and Bug Hunting
+
+The review found lost dictionary entries, unnecessary timers and tests that passed even with a missing argument guard.
+Each study links to the code, the tests and the changes that explain the result.
+
+The date is the start of the run. The wiki repository keeps its studies under `performance-optimization-and-bug-hunting/<date>/`.
+
+## Run report
+
+| Source | Result | Page |
+| --- | --- | --- |
+| All runs | Findings, changes, measurements and open questions for Acolyte.NET. | [[Performance-Optimization-and-Bug-Hunting-Run-Report]] |
+
+## 2026-12-15
+
+| Source | Result | Page |
+| --- | --- | --- |
+| Expiry and timeouts | A lookup in 1,024 entries took 14.6 microseconds instead of 39.0. Completed tasks left no active delay timers. | [[Performance-Expiry-and-Timeouts]] |
+| Collections, files and ranges | Tests exposed lost keys on a second pass, file truncation after a failed seek and a repeated x86 range value. | [[Bug-Hunting-Collections-and-Ranges]] |
+| Test discovery and coverage | All 293 F# cases can run separately. Two new cases detect a type comparison that rejects valid interfaces. | [[Bug-Hunting-Test-Discovery]] |
