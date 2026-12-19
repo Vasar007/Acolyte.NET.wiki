@@ -4,6 +4,8 @@ Welcome to the Acolyte.NET wiki!
 
 The review found lost dictionary entries, unnecessary timers and tests that passed even with a missing argument guard.
 
+- [[Performance-Enum-Validation]] compares four ways to validate enum values.
+- [[Performance-Collection-Guards]] measures memory use for arrays and dictionaries.
 - [[Performance-Optimization-and-Bug-Hunting]] groups the studies by date.
 - [[Performance-Optimization-and-Bug-Hunting-Run-Report]] lists the changes, tests and remaining questions.
 

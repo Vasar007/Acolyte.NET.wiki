@@ -2,6 +2,9 @@
 - **Performance Optimization and Bug Hunting**
   - [[Performance-Optimization-and-Bug-Hunting]]
   - [[Performance-Optimization-and-Bug-Hunting-Run-Report]]
+  - 2026-12-19
+    - [[Performance-Enum-Validation]]
+    - [[Performance-Collection-Guards]]
   - 2026-12-15
     - [[Performance-Expiry-and-Timeouts]]
     - [[Bug-Hunting-Collections-and-Ranges]]

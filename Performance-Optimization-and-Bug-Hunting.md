@@ -11,6 +11,13 @@ The date is the start of the run. The wiki repository keeps its studies under `p
 | --- | --- | --- |
 | All runs | Findings, changes, measurements and open questions for Acolyte.NET. | [[Performance-Optimization-and-Bug-Hunting-Run-Report]] |
 
+## 2026-12-19
+
+| Source | Result | Page |
+| --- | --- | --- |
+| Enum validation | The per-type cache costs more on the first call. Repeated flag combinations need no array allocation. | [[Performance-Enum-Validation]] |
+| Collection guards | Null checks on integer arrays no longer box every item. The duplicate guard limits its initial reservation. | [[Performance-Collection-Guards]] |
+
 ## 2026-12-15
 
 | Source | Result | Page |

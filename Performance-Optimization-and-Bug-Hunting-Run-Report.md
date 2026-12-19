@@ -1,8 +1,51 @@
 # Performance Optimization and Bug Hunting Run Report
 
 The review covered the cost of common collection operations and the failures that surface only on a second read, a replacement or a timeout.
+The [run of December 19](#run-of-2026-12-19) covers argument validation.
 The [run of December 15](#run-of-2026-12-15) includes a separate review of the test code.
 [[Performance-Optimization-and-Bug-Hunting]] lists the studies by date.
+
+## Run of 2026-12-19
+
+This run compared the [original guards](https://github.com/Vasar007/Acolyte.NET/tree/8744494bf1eb385284fb9f8b960ad000665a6ff9/Acolyte.NET/Libraries/Acolyte.CSharp/Assertions) with alternatives on .NET 10.
+
+- [[Performance-Enum-Validation]] explains the cost of the first call, named flags and combinations.
+- [[Performance-Collection-Guards]] compares null scans, unique arrays and failures at six duplicate positions.
+- [Benchmark sources](https://github.com/Vasar007/Acolyte.NET/tree/36a1eda14cd6c66e339607a2fc1aa863d8212a20/Acolyte.Benchmarks) give the public calls and verification cases.
+
+### Other checks
+
+The review covered all 13 files under C# Assertions. The benchmark suite samples the public method families.
+The setup, exception paths and type initialization differ from repeated successful calls.
+The final build passed 1,639 C# tests and 293 F# tests in both Debug and Release.
+The console example used all three locally built NuGet packages. The archive and library hashes matched the build.
+All 30 scalar cases allocated zero managed bytes per warm call.
+BenchmarkDotNet did not distinguish the value, nonempty string and void null checks from an empty method.
+The iterator case still allocates an enumerator. The original explicit dictionary call boxed an integer.
+The collection study checks the same dictionary as an `IReadOnlyDictionary` after the change.
+
+| Area | Decision |
+| --- | --- |
+| Generic values, ranges and strings | Keep the platform guards and comparer. Operator comparisons can change the result for NaN. |
+| Dates and durations | Keep the kind checks and timeout bounds. A null date still needs a valid requested kind. |
+| Tasks | Keep the void guard for callers in async methods. A completed task and a faulted task have different paths. |
+| GUIDs and floating-point values | Keep the lazy exception factory and the platform numeric predicates. |
+| Types and URIs | Keep the assignment direction, disposal checks and the URI kind on the supplied object. |
+| F# | The [Throw module](https://github.com/Vasar007/Acolyte.NET/blob/8744494bf1eb385284fb9f8b960ad000665a6ff9/Acolyte.NET/Libraries/Acolyte.FSharp/Functional/Throw.fs) checks nulls. It has no matching flag or collection scan. |
+
+### Evidence
+
+The [samples](https://raw.githubusercontent.com/wiki/Vasar007/Acolyte.NET/performance-optimization-and-bug-hunting/2026-12-19/measurements.csv)
+include actual times, overhead and retained results in nanoseconds per operation.
+Divide allocated bytes by allocation operations to estimate bytes per call.
+A1 and A2 are the original. B1 and B2 use the new null checks and the rejected four-item reservation.
+C1 and C2 measure the final duplicate guard. A3 and C3 compare the reservation boundary and larger arrays. The warm and scalar rows use the default runtime settings.
+The longWarm, normalBase and normalFinal repeats explicitly enabled tiered compilation and dynamic PGO.
+The collection jobs A, B and C set the tiered compilation switch to zero in the launch shell.
+For the scalar and sequence groups, use three warmups and five iterations of 130 ms each.
+The sample columns contain space-separated times for each phase. BenchmarkDotNet removes outliers from the retained results.
+The [first calls](https://raw.githubusercontent.com/wiki/Vasar007/Acolyte.NET/performance-optimization-and-bug-hunting/2026-12-19/first-calls.csv)
+use 100 ns units and a separate process for each sample.
 
 ## Run of 2026-12-15
 
