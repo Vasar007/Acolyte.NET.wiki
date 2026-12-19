@@ -95,5 +95,11 @@ Seven follow-up pull requests passed both AppVeyor jobs before merge. The other 
 AppVeyor build 55292555 after [PR 204](https://github.com/Vasar007/Acolyte.NET/pull/204) failed in the old cancellation test. The [test study](https://github.com/Vasar007/Acolyte.NET/wiki/Bug-Hunting-Test-Discovery) describes the subsequent reproduction.
 
 The figures above describe the targets before [PR 221](https://github.com/Vasar007/Acolyte.NET/pull/221) moved the library to .NET 10.
-The [repository](https://github.com/Vasar007/Acolyte.NET) gives the current build commands. A merge and a package release are separate events.
+The [3.0.0 release](https://github.com/Vasar007/Acolyte.NET/releases/tag/v3.0.0) shipped the .NET 10 libraries on December 17.
+The [release workflow](https://github.com/Vasar007/Acolyte.NET/actions/runs/50176761448) published Acolyte.CSharp, Acolyte.FSharp and Acolyte.NET with their symbols.
+The final retry found the existing files and uploaded nothing. Clean C# and F# consumers restored the signed packages from nuget.org.
+
+[Issue 191](https://github.com/Vasar007/Acolyte.NET/issues/191#issuecomment-7875262671) is closed. GitHub Actions now publishes packages from a release.
+An ordinary build of `master` no longer tries to publish the same version again.
+See the [release guide](https://github.com/Vasar007/Acolyte.NET/blob/master/RELEASING.md) for the current process.
 [issue 16](https://github.com/Vasar007/Acolyte.NET/issues/16) and [issue 17](https://github.com/Vasar007/Acolyte.NET/issues/17) track wider documentation and test coverage.
