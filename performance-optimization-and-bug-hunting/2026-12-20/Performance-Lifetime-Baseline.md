@@ -12,6 +12,7 @@ The [library under test](https://github.com/Vasar007/Acolyte.NET/tree/fa3ae5565f
 
 See [[Performance-Scope-Release]] for the [PR 300](https://github.com/Vasar007/Acolyte.NET/pull/300) comparison.
 See [[Performance-Dictionary-Updates]] for the [PR 301](https://github.com/Vasar007/Acolyte.NET/pull/301) comparison.
+[[Performance-Integrated-Checks]] repeats the measurements after [PR 302](https://github.com/Vasar007/Acolyte.NET/pull/302) and [PR 303](https://github.com/Vasar007/Acolyte.NET/pull/303).
 
 ## What the measurements mean
 

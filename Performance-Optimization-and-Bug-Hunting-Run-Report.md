@@ -1,6 +1,7 @@
 # Performance Optimization and Bug Hunting Run Report
 
 The review covered the cost of common collection operations and the failures that surface only on a second read, a replacement or a timeout.
+The [run of December 20](#run-of-2026-12-20) covers resource ownership, expiry, lazy reads and atomic transitions.
 The [run of December 19](#run-of-2026-12-19) covers argument validation.
 The [run of December 15](#run-of-2026-12-15) includes a separate review of the test code.
 [[Performance-Optimization-and-Bug-Hunting]] lists the studies by date.
@@ -20,6 +21,12 @@ The review kept the reset lock and the scan of unrelated entries. Removing eithe
 The [factory ownership question](https://github.com/Vasar007/Acolyte.NET/issues/290) remains open outside this release.
 Register resources before disposal begins. The synchronous scope does not support late registration.
 The switch does not track the owner. The study makes no throughput claim under contention.
+
+The [merge on master](https://github.com/Vasar007/Acolyte.NET/commit/31573f6b4a67c6a5f07373aa28e9b61c5603ebc0) has the same tree as the measured candidate.
+All four [builds](https://github.com/Vasar007/Acolyte.NET/actions/runs/50625867714) and [C# analysis](https://github.com/Vasar007/Acolyte.NET/actions/runs/50625867711) passed.
+Debug and Release each passed 1,678 C# tests and 293 F# tests locally.
+The SDK validated all three local packages against 4.0.0. The archive and library hashes matched in the example.
+These results describe a source build. They do not imply a package release.
 
 ## Run of 2026-12-19
 

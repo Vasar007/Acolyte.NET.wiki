@@ -3,6 +3,7 @@
 The two allocation savings held after the fixes for cleanup and invalid dictionary values.
 We compared the library with the benchmarks from [PR 297](https://github.com/Vasar007/Acolyte.NET/pull/297) against the full changes through [PR 303](https://github.com/Vasar007/Acolyte.NET/pull/303) at [0d68058](https://github.com/Vasar007/Acolyte.NET/commit/0d680585599673588f2619d77e2a8e808212f146).
 See [[Bug-Hunting-Lifetime-and-Expiry]] for the separate cost of constructor validation.
+The [merge commit](https://github.com/Vasar007/Acolyte.NET/commit/31573f6b4a67c6a5f07373aa28e9b61c5603ebc0) has the same source tree as the candidate.
 
 ## Resource scopes
 

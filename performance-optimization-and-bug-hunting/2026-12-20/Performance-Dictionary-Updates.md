@@ -2,6 +2,8 @@
 
 [PR 301](https://github.com/Vasar007/Acolyte.NET/pull/301) removes two delegate wrappers from `AddOrUpdate<TArg>`.
 The retry loop still invokes user code outside the lock and checks for a replacement before updating.
+[[Performance-Integrated-Checks]] repeats the study after [PR 303](https://github.com/Vasar007/Acolyte.NET/pull/303).
+The allocation savings held. The later timings did not establish a general speedup.
 [PR 292](https://github.com/Vasar007/Acolyte.NET/pull/292) introduced the clock used by the expiry scan.
 
 ![Update, lookup and factory argument costs across live dictionary sizes](https://github.com/user-attachments/assets/755952d3-97e0-4e5f-8d30-2d91a357f552)
