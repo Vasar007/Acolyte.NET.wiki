@@ -5,6 +5,12 @@ The [run of December 19](#run-of-2026-12-19) covers argument validation.
 The [run of December 15](#run-of-2026-12-15) includes a separate review of the test code.
 [[Performance-Optimization-and-Bug-Hunting]] lists the studies by date.
 
+## Run of 2026-12-20
+
+[[Performance-Lifetime-Baseline]] covers the six C# helpers from the 4.1 plan.
+[PR 297](https://github.com/Vasar007/Acolyte.NET/pull/297) adds 27 cases and checks the results before timing.
+The study includes the measurements, a chart and the reasons to keep the current lazy and atomic operations.
+
 ## Run of 2026-12-19
 
 This run compared the [original guards](https://github.com/Vasar007/Acolyte.NET/tree/8744494bf1eb385284fb9f8b960ad000665a6ff9/Acolyte.NET/Libraries/Acolyte.CSharp/Assertions) with alternatives on .NET 10.

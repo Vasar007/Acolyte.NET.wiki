@@ -11,6 +11,12 @@ The date is the start of the run. The wiki repository keeps its studies under `p
 | --- | --- | --- |
 | All runs | Findings, changes, measurements and open questions for Acolyte.NET. | [[Performance-Optimization-and-Bug-Hunting-Run-Report]] |
 
+## 2026-12-20
+
+| Source | Result | Page |
+| --- | --- | --- |
+| Resource ownership and concurrency | 27 cases cover scope cleanup, live dictionary entries, lazy reads and atomic transitions. | [[Performance-Lifetime-Baseline]] |
+
 ## 2026-12-19
 
 | Source | Result | Page |
