@@ -16,6 +16,7 @@ The study includes the measurements, a chart and the reasons to keep the current
 - [[Performance-Dictionary-Updates]] shows how [PR 301](https://github.com/Vasar007/Acolyte.NET/pull/301) changes the cost of a live update.
 - [[Bug-Hunting-Lifetime-and-Expiry]] covers [PR 302](https://github.com/Vasar007/Acolyte.NET/pull/302) and [PR 303](https://github.com/Vasar007/Acolyte.NET/pull/303). Checking initial entries adds a pass over the constructed dictionary.
 - [[Performance-Integrated-Checks]] repeats the measurements through [PR 303](https://github.com/Vasar007/Acolyte.NET/pull/303). Both allocation savings held. The dictionary timings did not establish a general speedup.
+- [[Performance-Dictionary-Construction]] measures [PR 305](https://github.com/Vasar007/Acolyte.NET/pull/305) separately. It checks values while copying an exact Dictionary. Large copies took 18% less time with tiered compilation off. With tiering on, the size of the gain was unclear.
 
 The review kept the reset lock and the scan of unrelated entries. Removing either would change observable behavior.
 The [factory ownership question](https://github.com/Vasar007/Acolyte.NET/issues/290) remains open outside this release.

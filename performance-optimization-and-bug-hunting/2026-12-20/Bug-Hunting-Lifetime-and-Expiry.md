@@ -23,6 +23,10 @@ The original entry survives a failed update.
 
 ## Cost of construction
 
+These are the initial results for [PR 303](https://github.com/Vasar007/Acolyte.NET/pull/303).
+The [follow-up in PR 305](https://github.com/Vasar007/Acolyte.NET/pull/305) removes the second scan for an exact Dictionary.
+See [[Performance-Dictionary-Construction]] for both comparisons with and without tiered compilation.
+
 ![Cost of checking initial entries](https://github.com/user-attachments/assets/0f49f674-74b6-45bb-ae8d-afb9015272b4)
 
 Copying 1,024 valid entries took 31.3 instead of 23.9 microseconds. At 100,000 entries the cost rose from 5.47 to 7.16 ms. This is a one-time cost for a populated constructor with reference values. The checks skip the extra pass for value types.

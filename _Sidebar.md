@@ -8,6 +8,7 @@
     - [[Performance-Dictionary-Updates]]
     - [[Bug-Hunting-Lifetime-and-Expiry]]
     - [[Performance-Integrated-Checks]]
+    - [[Performance-Dictionary-Construction]]
   - 2026-12-19
     - [[Performance-Enum-Validation]]
     - [[Performance-Collection-Guards]]
