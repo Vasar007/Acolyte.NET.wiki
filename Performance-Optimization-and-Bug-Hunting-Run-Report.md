@@ -12,6 +12,7 @@ The [run of December 15](#run-of-2026-12-15) includes a separate review of the t
 The study includes the measurements, a chart and the reasons to keep the current lazy and atomic operations.
 
 - [[Performance-Scope-Release]] shows how [PR 300](https://github.com/Vasar007/Acolyte.NET/pull/300) removes 88 bytes per release attempt.
+- [[Performance-Dictionary-Updates]] shows how [PR 301](https://github.com/Vasar007/Acolyte.NET/pull/301) changes the cost of a live update.
 
 ## Run of 2026-12-19
 
