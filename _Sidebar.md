@@ -4,6 +4,7 @@
   - [[Performance-Optimization-and-Bug-Hunting-Run-Report]]
   - 2026-12-20
     - [[Performance-Lifetime-Baseline]]
+    - [[Performance-Scope-Release]]
   - 2026-12-19
     - [[Performance-Enum-Validation]]
     - [[Performance-Collection-Guards]]

@@ -10,6 +10,8 @@ The [library under test](https://github.com/Vasar007/Acolyte.NET/tree/fa3ae5565f
 
 ![Allocated bytes, atomic pairs and lazy reads on fa3ae55](https://github.com/user-attachments/assets/b32aef85-bfd1-445a-bc56-50e0f184f3c3)
 
+See [[Performance-Scope-Release]] for the [PR 300](https://github.com/Vasar007/Acolyte.NET/pull/300) comparison.
+
 ## What the measurements mean
 
 - Each scope operation creates the scope, captures existing objects and finishes cleanup.
