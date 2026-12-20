@@ -4,6 +4,8 @@ Welcome to the Acolyte.NET wiki!
 
 The review found lost dictionary entries, unnecessary timers and tests that passed even with a missing argument guard.
 
+- [[Performance-Integrated-Checks]] compares the full series of changes for 4.1.
+- [[Bug-Hunting-Lifetime-and-Expiry]] covers two failures and the cost of checking dictionary entries.
 - [[Performance-Lifetime-Baseline]] measures resource cleanup, expiry, lazy reads and atomic operations.
 - [[Performance-Enum-Validation]] compares four ways to validate enum values.
 - [[Performance-Collection-Guards]] measures memory use for arrays and dictionaries.

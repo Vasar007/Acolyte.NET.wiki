@@ -6,6 +6,8 @@
     - [[Performance-Lifetime-Baseline]]
     - [[Performance-Scope-Release]]
     - [[Performance-Dictionary-Updates]]
+    - [[Bug-Hunting-Lifetime-and-Expiry]]
+    - [[Performance-Integrated-Checks]]
   - 2026-12-19
     - [[Performance-Enum-Validation]]
     - [[Performance-Collection-Guards]]

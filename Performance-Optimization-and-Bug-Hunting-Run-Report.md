@@ -13,6 +13,13 @@ The study includes the measurements, a chart and the reasons to keep the current
 
 - [[Performance-Scope-Release]] shows how [PR 300](https://github.com/Vasar007/Acolyte.NET/pull/300) removes 88 bytes per release attempt.
 - [[Performance-Dictionary-Updates]] shows how [PR 301](https://github.com/Vasar007/Acolyte.NET/pull/301) changes the cost of a live update.
+- [[Bug-Hunting-Lifetime-and-Expiry]] covers [PR 302](https://github.com/Vasar007/Acolyte.NET/pull/302) and [PR 303](https://github.com/Vasar007/Acolyte.NET/pull/303). Checking initial entries adds a pass over the constructed dictionary.
+- [[Performance-Integrated-Checks]] repeats the measurements through [PR 303](https://github.com/Vasar007/Acolyte.NET/pull/303). Both allocation savings held. The dictionary timings did not establish a general speedup.
+
+The review kept the reset lock and the scan of unrelated entries. Removing either would change observable behavior.
+The [factory ownership question](https://github.com/Vasar007/Acolyte.NET/issues/290) remains open outside this release.
+Register resources before disposal begins. The synchronous scope does not support late registration.
+The switch does not track the owner. The study makes no throughput claim under contention.
 
 ## Run of 2026-12-19
 

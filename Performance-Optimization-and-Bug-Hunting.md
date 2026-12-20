@@ -18,6 +18,8 @@ The date is the start of the run. The wiki repository keeps its studies under `p
 | Resource ownership and concurrency | 27 cases cover scope cleanup, live dictionary entries, lazy reads and atomic transitions. | [[Performance-Lifetime-Baseline]] |
 | Resource release | Both scopes save 88 bytes per release attempt in the measured cases. | [[Performance-Scope-Release]] |
 | Dictionary updates | Passing the factory argument directly saves 168 bytes per hit. | [[Performance-Dictionary-Updates]] |
+| Cleanup and expiry | A trace failure skipped cleanup. A null entry blocked reads. Validation adds work during construction. | [[Bug-Hunting-Lifetime-and-Expiry]] |
+| Integrated checks | Both allocation savings held after the bug fixes. Timing varied by operation. | [[Performance-Integrated-Checks]] |
 
 ## 2026-12-19
 
