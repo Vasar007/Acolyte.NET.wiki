@@ -28,6 +28,8 @@ With tiered compilation off, a copy of 100,000 entries fell from 7.26 to 5.94 ms
 
 The baseline is [31573f6](https://github.com/Vasar007/Acolyte.NET/commit/31573f6b4a67c6a5f07373aa28e9b61c5603ebc0) and the candidate is [59e3af4](https://github.com/Vasar007/Acolyte.NET/commit/59e3af44b2654a01f11cc7e968b413ce9848bf76).
 Only tests changed between the measured candidate and the PR head.
+The [merge on master](https://github.com/Vasar007/Acolyte.NET/commit/5a10a27f084b7e65250cd1cec2be4c7cdbb6a592) has the same library and benchmark sources as the candidate.
+All four [builds](https://github.com/Vasar007/Acolyte.NET/actions/runs/50640135356) and [C# analysis](https://github.com/Vasar007/Acolyte.NET/actions/runs/50640135383) passed.
 This comparison used two processes per version. The two large candidate copies took 6.23 and 5.66 ms. The percentage is an estimate for this host.
 
 ## Tiered compilation on
