@@ -21,6 +21,7 @@ The date is the start of the run. The wiki repository keeps its studies under `p
 | Cleanup and expiry | A trace failure skipped cleanup. A null entry blocked reads. Validation adds work during construction. | [[Bug-Hunting-Lifetime-and-Expiry]] |
 | Integrated checks | Both allocation savings held after the bug fixes. Timing varied by operation. | [[Performance-Integrated-Checks]] |
 | Dictionary construction | A checked copy of 100,000 entries fell from 7.26 to 5.94 ms with tiered compilation off. | [[Performance-Dictionary-Construction]] |
+| Unified scope | The synchronous cases saved 32 bytes per scope. The study also compares List and ImmutableList. | [[Performance-Unified-Scope]] |
 
 ## 2026-12-19
 

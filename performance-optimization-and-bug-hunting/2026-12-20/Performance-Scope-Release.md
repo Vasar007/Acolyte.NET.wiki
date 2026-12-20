@@ -3,6 +3,7 @@
 [PR 300](https://github.com/Vasar007/Acolyte.NET/pull/300) changes the two scope types from [PR 284](https://github.com/Vasar007/Acolyte.NET/pull/284) and [PR 285](https://github.com/Vasar007/Acolyte.NET/pull/285).
 A single pass removes every registration of the target instance. The other resources keep their order.
 See [[Performance-Integrated-Checks]] for the results after the [cleanup fix in PR 302](https://github.com/Vasar007/Acolyte.NET/pull/302).
+See [[Performance-Unified-Scope]] for the later [move to a single scope](https://github.com/Vasar007/Acolyte.NET/pull/311).
 
 ![Full scope timing and allocations for one, 16 and 128 items](https://github.com/user-attachments/assets/46211b0b-6006-4436-b154-5a2b706241a4)
 
