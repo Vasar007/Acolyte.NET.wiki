@@ -62,6 +62,19 @@ See the [original cases](https://github.com/Vasar007/Acolyte.NET/wiki/Performanc
 | SplitAndJoin | Integrated | 137.9 | 132.91 to 167.35 | 136.05 / 138.42 | 368 |
 | Collapse | Integrated | 42.97 | 40.26 to 44.79 | 43.01 / 42.29 | 72 |
 
+## Final package revision
+
+[PR 331](https://github.com/Vasar007/Acolyte.NET/pull/331) updated the README, the duration guide and the XML help.
+The [final revision](https://github.com/Vasar007/Acolyte.NET/commit/3bd63e6e48b9c7f8993f2db06db7c912a1b49d97) kept all 1,774 C# method bodies and the six benchmark sources unchanged.
+The same 27 cases ran again with the settings below. The [432 samples](https://raw.githubusercontent.com/wiki/Vasar007/Acolyte.NET/performance-optimization-and-bug-hunting/2026-12-21/samples-3bd63e6.csv) and [summary](https://raw.githubusercontent.com/wiki/Vasar007/Acolyte.NET/performance-optimization-and-bug-hunting/2026-12-21/summary-3bd63e6.csv) cover the final run.
+The chart uses the initial 4.2 baseline from the first chart. The two runs used the same executable code. A difference in timing alone cannot establish a change in performance.
+
+All 27 methods allocated the same number of bytes per call as on 6bf3015.
+The mixed label used 56 bytes per call. The clean and blank text cases and the unsigned fallback allocated nothing.
+The ordinary decimal range took 117 ns at the median. Variation in the control runs still prevents a claim of a regression.
+
+![Initial 4.2 code and the final package revision](https://raw.githubusercontent.com/wiki/Vasar007/Acolyte.NET/performance-optimization-and-bug-hunting/2026-12-21/candidate3bd63e6.png)
+
 ## Reproduction and limits
 
 The [raw results](https://raw.githubusercontent.com/wiki/Vasar007/Acolyte.NET/performance-optimization-and-bug-hunting/2026-12-21/integrated-samples.csv) contain all measured samples.
