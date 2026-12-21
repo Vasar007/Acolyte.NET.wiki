@@ -2,6 +2,8 @@
 - **Performance Optimization and Bug Hunting**
   - [[Performance-Optimization-and-Bug-Hunting]]
   - [[Performance-Optimization-and-Bug-Hunting-Run-Report]]
+  - 2026-12-21
+    - [[Performance-Helper-Costs]]
   - 2026-12-20
     - [[Performance-Lifetime-Baseline]]
     - [[Performance-Scope-Release]]

@@ -11,6 +11,12 @@ The date is the start of the run. The wiki repository keeps its studies under `p
 | --- | --- | --- |
 | All runs | Findings, changes, measurements and open questions for Acolyte.NET. | [[Performance-Optimization-and-Bug-Hunting-Run-Report]] |
 
+## 2026-12-21
+
+| Source | Result | Page |
+| --- | --- | --- |
+| C# helpers | The study compares duration ranges, byte conversions, white space and parent names with direct calls. | [[Performance-Helper-Costs]] |
+
 ## 2026-12-20
 
 | Source | Result | Page |
