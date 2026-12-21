@@ -76,3 +76,104 @@ dotnet run -c Release --project Acolyte.Benchmarks -- --filter "*ExistingHelperB
 ```
 
 For each old run, copy only `ExistingHelperBenchmarks.cs`, omit the second filter, use one launch and choose a separate output directory.
+
+## Unsigned conversion
+
+[PR 327](https://github.com/Vasar007/Acolyte.NET/pull/327) compares the input against the signed limit before the cast.
+The old fallback allocated 488 bytes to throw and catch an exception. The new fallback allocated nothing.
+The new times are below one nanosecond. Treat the size of the speedup as uncertain at that resolution.
+
+![Unsigned conversion with and without overflow](https://github.com/user-attachments/assets/3fd54343-f734-4f18-908c-5f7ca1a92981)
+
+| Method | Revision | Median ns | Min to max ns | Process medians ns | B/call |
+| --- | --- | ---: | ---: | ---: | ---: |
+| ByteCount | Before | 3.55 | 2.64 to 4.92 | 4.76 / 2.83 | 0 |
+| ByteCount | After | 0.38 | 0.26 to 0.66 | 0.48 / 0.32 | 0 |
+| ByteCountFallback | Before | 1922.94 | 1885.32 to 2322.35 | 1933.46 / 1909.23 | 488 |
+| ByteCountFallback | After | 0.26 | 0.23 to 0.62 | 0.26 / 0.26 | 0 |
+
+## Text buffers
+
+[PR 328](https://github.com/Vasar007/Acolyte.NET/pull/328) returns clean text unchanged and trims a span before processing the first separator that needs a change.
+The mixed label used 56 bytes per call, down from 168. A two-pass trial also used 56 bytes but took about 55 ns per call.
+The selected implementation needed one pass over the changed suffix. It uses up to 512 bytes of stack space for short strings.
+Longer changed inputs use an array. A long blank input needs no buffer. These results cover the listed inputs only.
+
+![Normalization for clean, mixed and blank inputs](https://github.com/user-attachments/assets/df5d5c33-b9b3-43bc-bde5-32d32cb56b99)
+
+| Method | Revision | Median ns | Min to max ns | Process medians ns | B/call |
+| --- | --- | ---: | ---: | ---: | ---: |
+| CleanLabel | Before | 42.18 | 37.23 to 52.28 | 42.29 / 40.08 | 160 |
+| CleanLabel | After | 13.23 | 11.25 to 14.71 | 13.94 / 13.21 | 0 |
+| CleanCode | Before | 32.87 | 29.03 to 54.53 | 31.25 / 34.17 | 128 |
+| CleanCode | After | 8.53 | 6.84 to 13.08 | 8.77 / 7.95 | 0 |
+| MixedLabel | Before | 44.19 | 41.31 to 64.32 | 44.19 / 44.08 | 168 |
+| MixedLabel | After | 33.7 | 30.79 to 41.96 | 34.45 / 30.97 | 56 |
+| MixedCode | Before | 49.79 | 43.40 to 83.40 | 79.06 / 44.50 | 160 |
+| MixedCode | After | 30.1 | 28.92 to 45.62 | 29.86 / 32.43 | 48 |
+| BlankLabel | Before | 1107.54 | 1021.22 to 1435.36 | 1197.81 / 1032.85 | 2120 |
+| BlankLabel | After | 365.7 | 337.18 to 405.64 | 338.86 / 390.35 | 0 |
+
+## Bug hunt
+
+### Zero after rounding
+
+A caller can round a negative fraction to zero before it reaches `DataSize.From`.
+The original guard rejected `decimal.Round(-0.4m)` because the sign bit was still set.
+[PR 326](https://github.com/Vasar007/Acolyte.NET/pull/326) compares the value with zero.
+The new test failed on the original code. Both zeros now pass. A negative fraction still throws.
+
+### Bounds in random decimals
+
+On 4.1.0 and the initial candidate, a generator with seed 1 returned the excluded maximum for the interval from zero to 1e-28.
+With seed 2128, the final addition overflowed for the interval from `decimal.MaxValue - 1` to `decimal.MaxValue`.
+The shared generator uses the same code. Four tests failed on the original implementation.
+
+A first fix changed the last digit of some seeded results in ordinary ranges.
+[PR 329](https://github.com/Vasar007/Acolyte.NET/pull/329) keeps the original arithmetic away from the limits.
+For the interval from 10.5 to 20.25, the first 100,000 samples with seed 1 matched 4.1.0.
+A separate run used seeds 0 through 19,999 on each of seven intervals, from adjacent values to the full range.
+All results stayed inside their bounds. These probes test the bounds, not the distribution.
+
+### Other paths
+
+- The duration overloads use the virtual runtime method on the caller's generator. The lock in `ThreadSafeRandom` covers the call.
+- The lexical path helper kept drive and network roots separate from parent names. Windows and Linux treat backslashes differently.
+- The size tests protect against rounding on either side of a half byte. The decimal display can lose precision. Keep the integer byte count for storage.
+- The existing floating-point helpers can propagate NaN for nonfinite bounds. Changing their exception contract needs a separate compatibility decision.
+- Text probes covered Unicode separators, blank input, embedded zeros and surrogate pairs. The formatting fallback still handles a null result from `ToString`.
+
+## Cost of the decimal fix
+
+![Decimal range timing](https://github.com/user-attachments/assets/64bc7860-c02b-486c-95c1-62634a73d37f)
+
+| Method | Revision | Median ns | Min to max ns | Process medians ns | B/call |
+| --- | --- | ---: | ---: | ---: | ---: |
+| DecimalRange | Before | 106.55 | 103.92 to 140.02 | 108.22 / 105.73 | 0 |
+| DecimalRange | After | 115.8 | 114.57 to 131.97 | 117.43 / 115.77 | 0 |
+
+The ordinary range runs used zero as the minimum and 100 as the exclusive maximum.
+On unchanged 4.1.0 code the two process medians ranged from 103 to 117 ns.
+The two revisions ran at different times. This comparison does not establish a regression.
+The failing inputs serve as regression tests. They cannot provide an equivalent timing comparison.
+
+## Follow-up samples
+
+The [follow-up data](https://raw.githubusercontent.com/wiki/Vasar007/Acolyte.NET/performance-optimization-and-bug-hunting/2026-12-21/helper-changes.csv) uses the same columns and runtime options as the first study.
+The two control runs used benchmark commit 37faaf4. Its tree matches [the benchmark merge](https://github.com/Vasar007/Acolyte.NET/commit/b1fa28b71c31ee80959ae9de42794d24b2e2ac9a).
+Use one launch for each control run and two for each candidate. Run each command in its own output directory.
+
+| Run | Source | Filter |
+| --- | --- | --- |
+| control1 | 37faaf4 | Both groups below |
+| after321 | aaa9d4e | `*ExistingHelperBenchmarks.ByteCount*` |
+| after322 | 6e30aeb, two-pass trial | `*HelperInputBenchmarks.*Label*` and `*HelperInputBenchmarks.*Code*` |
+| control2 | 37faaf4 | Same as control1 |
+| textFinal | b272cf0, one-pass suffix | Same as after322 |
+| rangeFinal | 0270d1b | `*ExistingHelperBenchmarks.DecimalRange*` |
+
+For the first two trials, copy the corresponding benchmark file from PR 325 into the benchmark project.
+The text comparison combines control1 and control2. The selected text strategy ran after those controls.
+The decimal comparison uses the `new` run from the first study as its reference.
+The byte-count comparison uses the control runs on either side of the change.
+The trials used isolated snapshots of the code. Later merges can affect costs.
