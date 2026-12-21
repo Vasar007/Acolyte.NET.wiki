@@ -3,6 +3,7 @@
   - [[Performance-Optimization-and-Bug-Hunting]]
   - [[Performance-Optimization-and-Bug-Hunting-Run-Report]]
   - 2026-12-21
+    - [[Performance-Integrated-42]]
     - [[Performance-Release-42]]
     - [[Performance-Helper-Costs]]
   - 2026-12-20

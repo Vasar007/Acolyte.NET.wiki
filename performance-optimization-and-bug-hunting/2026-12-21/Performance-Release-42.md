@@ -3,6 +3,7 @@
 The [initial study](https://github.com/Vasar007/Acolyte.NET/wiki/Performance-Helper-Costs) used one input per helper.
 [PR 325](https://github.com/Vasar007/Acolyte.NET/pull/325) adds controls from 4.1.0 and more inputs for the affected calls.
 The study found two opportunities to reduce allocations. The bug hunt also found two cases where a valid input threw an exception.
+The [combined measurements](https://github.com/Vasar007/Acolyte.NET/wiki/Performance-Integrated-42) cover the merged changes.
 
 ## Existing calls
 

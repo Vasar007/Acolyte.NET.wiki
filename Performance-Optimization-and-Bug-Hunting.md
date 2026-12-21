@@ -17,6 +17,7 @@ The date is the start of the run. The wiki repository keeps its studies under `p
 | --- | --- | --- |
 | C# helpers | The study compares duration ranges, byte conversions, white space and parent names with direct calls. | [[Performance-Helper-Costs]] |
 | Release 4.2 | The follow-up measures existing calls and additional inputs across the affected areas. | [[Performance-Release-42]] |
+| Combined changes for 4.2 | The benchmark suite repeats the measurements after the fixes and optimizations. | [[Performance-Integrated-42]] |
 
 ## 2026-12-20
 
