@@ -134,7 +134,34 @@ A first fix changed the last digit of some seeded results in ordinary ranges.
 [PR 329](https://github.com/Vasar007/Acolyte.NET/pull/329) keeps the original arithmetic away from the limits.
 For the interval from 10.5 to 20.25, the first 100,000 samples with seed 1 matched 4.1.0.
 A separate run used seeds 0 through 19,999 on each of seven intervals, from adjacent values to the full range.
-All results stayed inside their bounds. These probes test the bounds, not the distribution.
+All results stayed inside their bounds.
+
+### Rounding in narrow intervals
+
+The upper bound stays exclusive, but rounding can give the remaining values different probabilities.
+For example, the interval from `decimal.MaxValue - 10` up to `decimal.MaxValue` contains ten possible values.
+On [6bf3015](https://github.com/Vasar007/Acolyte.NET/commit/6bf301561a2ac38fdaf30e8948ea36367bf1a2fc), the lowest value occurred 5,076 times and the highest occurred 14,972 times.
+The first value gets roughly half a rounding interval. Samples that round up to the excluded maximum move to the highest valid value.
+This example uses one seed on .NET 10.0.16. It illustrates the effect at the decimal limit.
+
+```csharp
+using System;
+using Acolyte.Basic.Randomness;
+
+var random = new Random(42);
+const decimal upper = decimal.MaxValue;
+const decimal lower = upper - 10m;
+var counts = new int[10];
+for (int i = 0; i < 100_000; ++i)
+{
+    decimal sample = random.NextDecimal(lower, upper);
+    ++counts[(int) (sample - lower)];
+}
+
+Console.WriteLine(string.Join(", ", counts));
+```
+
+In ascending order, the counts were `5076, 10103, 10044, 9974, 9826, 10021, 9886, 10016, 10082, 14972`.
 
 ### Other paths
 
