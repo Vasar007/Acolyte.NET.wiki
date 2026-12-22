@@ -1,0 +1,97 @@
+method,count,version,sample,ns_per_call,bytes_per_call
+Ready,,Match written by hand,1,22.341,120
+Ready,,Match written by hand,2,24.128,120
+Ready,,Match written by hand,3,22.919,120
+Ready,,Match written by hand,4,23.055,120
+Ready,,Match written by hand,5,22.771,120
+Ready,,Match written by hand,6,22.656,120
+Ready,,Match written by hand,7,28.635,120
+Ready,,Match written by hand,8,28.167,120
+Ready,,Match written by hand,9,29.622,120
+Ready,,Match written by hand,10,26.781,120
+Ready,,Match written by hand,11,25.335,120
+Ready,,Match written by hand,12,25.238,120
+Ready,,mapTask,1,24.133,120
+Ready,,mapTask,2,30.961,120
+Ready,,mapTask,3,34.006,120
+Ready,,mapTask,4,33.405,120
+Ready,,mapTask,5,23.712,120
+Ready,,mapTask,6,22.757,120
+Ready,,mapTask,7,26.254,120
+Ready,,mapTask,8,31.516,120
+Ready,,mapTask,9,25.367,120
+Ready,,mapTask,10,25.547,120
+Ready,,mapTask,11,24.526,120
+Ready,,mapTask,12,22.599,120
+Ready,,mapAsync with conversions,1,203.730,1016
+Ready,,mapAsync with conversions,2,203.316,1016
+Ready,,mapAsync with conversions,3,225.327,1016
+Ready,,mapAsync with conversions,4,220.656,1016
+Ready,,mapAsync with conversions,5,219.003,1016
+Ready,,mapAsync with conversions,6,237.953,1016
+Ready,,mapAsync with conversions,7,180.681,1016
+Ready,,mapAsync with conversions,8,180.978,1016
+Ready,,mapAsync with conversions,9,184.784,1016
+Ready,,mapAsync with conversions,10,184.769,1016
+Ready,,mapAsync with conversions,11,178.797,1016
+Ready,,mapAsync with conversions,12,178.249,1016
+Pending,,Match written by hand,1,1173.882,270
+Pending,,Match written by hand,2,1129.934,270
+Pending,,Match written by hand,3,1132.464,270
+Pending,,Match written by hand,4,1138.623,270
+Pending,,Match written by hand,5,1120.231,270
+Pending,,Match written by hand,6,1120.700,270
+Pending,,Match written by hand,7,1107.192,270
+Pending,,Match written by hand,8,1073.135,270
+Pending,,Match written by hand,9,1068.167,270
+Pending,,Match written by hand,10,1136.257,270
+Pending,,Match written by hand,11,1101.563,270
+Pending,,Match written by hand,12,1170.563,270
+Pending,,mapTask,1,1043.670,278
+Pending,,mapTask,2,1046.119,278
+Pending,,mapTask,3,1020.383,278
+Pending,,mapTask,4,1060.111,278
+Pending,,mapTask,5,1196.169,278
+Pending,,mapTask,6,1195.099,278
+Pending,,mapTask,7,1081.534,278
+Pending,,mapTask,8,1038.467,278
+Pending,,mapTask,9,1064.876,278
+Pending,,mapTask,10,1070.031,278
+Pending,,mapTask,11,1070.907,278
+Pending,,mapTask,12,1050.114,278
+Pending,,mapAsync with conversions,1,1615.943,1391
+Pending,,mapAsync with conversions,2,1586.573,1391
+Pending,,mapAsync with conversions,3,1575.397,1391
+Pending,,mapAsync with conversions,4,1601.964,1391
+Pending,,mapAsync with conversions,5,1502.877,1391
+Pending,,mapAsync with conversions,6,1533.083,1391
+Pending,,mapAsync with conversions,7,1090.821,1391
+Pending,,mapAsync with conversions,8,1110.440,1391
+Pending,,mapAsync with conversions,9,983.478,1391
+Pending,,mapAsync with conversions,10,1037.662,1391
+Pending,,mapAsync with conversions,11,1042.733,1391
+Pending,,mapAsync with conversions,12,1083.244,1391
+None,,mapTask,1,10.766,24
+None,,mapTask,2,10.764,24
+None,,mapTask,3,10.712,24
+None,,mapTask,4,9.872,24
+None,,mapTask,5,10.237,24
+None,,mapTask,6,10.934,24
+None,,mapTask,7,9.568,24
+None,,mapTask,8,9.797,24
+None,,mapTask,9,9.676,24
+None,,mapTask,10,9.607,24
+None,,mapTask,11,9.681,24
+None,,mapTask,12,9.523,24
+None,,mapAsync with conversions,1,130.319,696
+None,,mapAsync with conversions,2,125.742,696
+None,,mapAsync with conversions,3,127.608,696
+None,,mapAsync with conversions,4,136.121,696
+None,,mapAsync with conversions,5,126.181,696
+None,,mapAsync with conversions,6,128.557,696
+None,,mapAsync with conversions,7,109.618,696
+None,,mapAsync with conversions,8,109.943,696
+None,,mapAsync with conversions,9,109.540,696
+None,,mapAsync with conversions,10,109.867,696
+None,,mapAsync with conversions,11,109.562,696
+None,,mapAsync with conversions,12,110.970,696

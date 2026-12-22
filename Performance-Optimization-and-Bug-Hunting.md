@@ -11,6 +11,13 @@ The date is the start of the run. The wiki repository keeps its studies under `p
 | --- | --- | --- |
 | All runs | Findings, changes, measurements and open questions for Acolyte.NET. | [[Performance-Optimization-and-Bug-Hunting-Run-Report]] |
 
+## 2026-12-22
+
+| Source | Result | Page |
+| --- | --- | --- |
+| F# collections and tasks | A skip in a list needs no memory. Array copies need 52 to 80% less for 1,024 items. | [[Performance-FSharp-43]] |
+| F# functions for 4.3 | One function read past the end of its source. A comparison with FSharp.Core found no other difference. | [[Bug-Hunting-FSharp-43]] |
+
 ## 2026-12-21
 
 | Source | Result | Page |

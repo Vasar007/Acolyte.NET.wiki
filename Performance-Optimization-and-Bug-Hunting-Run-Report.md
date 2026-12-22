@@ -1,10 +1,21 @@
 # Performance Optimization and Bug Hunting Run Report
 
 The review covered the cost of common collection operations and the failures that surface only on a second read, a replacement or a timeout.
+The [run of December 22](#run-of-2026-12-22) covers the F# functions for 4.3.
 The [run of December 20](#run-of-2026-12-20) covers resource ownership, expiry, lazy reads and atomic transitions.
 The [run of December 19](#run-of-2026-12-19) covers argument validation.
 The [run of December 15](#run-of-2026-12-15) includes a separate review of the test code.
 [[Performance-Optimization-and-Bug-Hunting]] lists the studies by date.
+
+## Run of 2026-12-22
+
+This run covers the F# changes for 4.3 after [PR 349](https://github.com/Vasar007/Acolyte.NET/pull/349), [PR 350](https://github.com/Vasar007/Acolyte.NET/pull/350) and [PR 351](https://github.com/Vasar007/Acolyte.NET/pull/351).
+
+- [[Bug-Hunting-FSharp-43]] explains a read after the end of a source, fixed in [PR 352](https://github.com/Vasar007/Acolyte.NET/pull/352). It also compares the new functions with FSharp.Core.
+- [[Performance-FSharp-43]] shows how [PR 354](https://github.com/Vasar007/Acolyte.NET/pull/354) removes a lazy sequence from three functions. It also measures the new aggregates and task functions.
+
+The review kept `ListEx.appendSingleton`, because the trial showed no clear gain. The new functions also stay as they are.
+These results describe a source build. They do not imply a package release.
 
 ## Run of 2026-12-20
 

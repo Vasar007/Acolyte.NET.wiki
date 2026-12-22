@@ -1,0 +1,169 @@
+method,count,version,sample,ns_per_call,bytes_per_call
+Max,16,Seq,1,152.636,96
+Max,16,Seq,2,161.715,96
+Max,16,Seq,3,161.742,96
+Max,16,Seq,4,151.261,96
+Max,16,Seq,5,154.923,96
+Max,16,Seq,6,155.277,96
+Max,16,Seq,7,161.888,96
+Max,16,Seq,8,161.990,96
+Max,16,Seq,9,169.734,96
+Max,16,Seq,10,162.790,96
+Max,16,Seq,11,159.092,96
+Max,16,Seq,12,168.324,96
+Max,16,"Seq.isEmpty, then Seq",1,198.622,216
+Max,16,"Seq.isEmpty, then Seq",2,197.382,216
+Max,16,"Seq.isEmpty, then Seq",3,189.754,216
+Max,16,"Seq.isEmpty, then Seq",4,185.290,216
+Max,16,"Seq.isEmpty, then Seq",5,182.990,216
+Max,16,"Seq.isEmpty, then Seq",6,180.328,216
+Max,16,"Seq.isEmpty, then Seq",7,202.892,216
+Max,16,"Seq.isEmpty, then Seq",8,198.518,216
+Max,16,"Seq.isEmpty, then Seq",9,198.941,216
+Max,16,"Seq.isEmpty, then Seq",10,199.835,216
+Max,16,"Seq.isEmpty, then Seq",11,189.206,216
+Max,16,"Seq.isEmpty, then Seq",12,190.340,216
+Max,16,SeqEx,1,180.202,120
+Max,16,SeqEx,2,185.397,120
+Max,16,SeqEx,3,173.330,120
+Max,16,SeqEx,4,165.835,120
+Max,16,SeqEx,5,172.562,120
+Max,16,SeqEx,6,174.378,120
+Max,16,SeqEx,7,170.277,120
+Max,16,SeqEx,8,178.305,120
+Max,16,SeqEx,9,169.897,120
+Max,16,SeqEx,10,173.929,120
+Max,16,SeqEx,11,172.075,120
+Max,16,SeqEx,12,170.792,120
+MinBy,16,Seq,1,160.450,96
+MinBy,16,Seq,2,160.894,96
+MinBy,16,Seq,3,164.588,96
+MinBy,16,Seq,4,164.918,96
+MinBy,16,Seq,5,164.089,96
+MinBy,16,Seq,6,160.654,96
+MinBy,16,Seq,7,174.737,96
+MinBy,16,Seq,8,159.610,96
+MinBy,16,Seq,9,170.710,96
+MinBy,16,Seq,10,163.771,96
+MinBy,16,Seq,11,167.926,96
+MinBy,16,Seq,12,163.131,96
+MinBy,16,SeqEx,1,166.221,120
+MinBy,16,SeqEx,2,167.110,120
+MinBy,16,SeqEx,3,171.001,120
+MinBy,16,SeqEx,4,161.140,120
+MinBy,16,SeqEx,5,166.841,120
+MinBy,16,SeqEx,6,171.424,120
+MinBy,16,SeqEx,7,179.752,120
+MinBy,16,SeqEx,8,194.685,120
+MinBy,16,SeqEx,9,179.303,120
+MinBy,16,SeqEx,10,186.817,120
+MinBy,16,SeqEx,11,178.762,120
+MinBy,16,SeqEx,12,178.155,120
+Average,16,Seq,1,163.353,96
+Average,16,Seq,2,151.693,96
+Average,16,Seq,3,158.174,96
+Average,16,Seq,4,161.276,96
+Average,16,Seq,5,161.284,96
+Average,16,Seq,6,156.688,96
+Average,16,Seq,7,164.406,96
+Average,16,Seq,8,162.678,96
+Average,16,Seq,9,166.428,96
+Average,16,Seq,10,165.265,96
+Average,16,Seq,11,167.667,96
+Average,16,Seq,12,163.463,96
+Average,16,SeqEx,1,173.532,120
+Average,16,SeqEx,2,167.396,120
+Average,16,SeqEx,3,165.174,120
+Average,16,SeqEx,4,171.939,120
+Average,16,SeqEx,5,168.511,120
+Average,16,SeqEx,6,165.531,120
+Average,16,SeqEx,7,169.684,120
+Average,16,SeqEx,8,168.338,120
+Average,16,SeqEx,9,169.605,120
+Average,16,SeqEx,10,168.887,120
+Average,16,SeqEx,11,172.066,120
+Average,16,SeqEx,12,171.193,120
+Max,1024,Seq,1,9179.877,96
+Max,1024,Seq,2,8356.949,96
+Max,1024,Seq,3,8279.954,96
+Max,1024,Seq,4,8485.820,96
+Max,1024,Seq,5,8447.877,96
+Max,1024,Seq,6,8459.959,96
+Max,1024,Seq,7,8469.798,96
+Max,1024,Seq,8,8160.257,96
+Max,1024,Seq,9,8178.950,96
+Max,1024,Seq,10,8408.883,96
+Max,1024,Seq,11,8795.977,96
+Max,1024,Seq,12,9050.918,96
+Max,1024,"Seq.isEmpty, then Seq",1,8624.657,216
+Max,1024,"Seq.isEmpty, then Seq",2,8726.829,216
+Max,1024,"Seq.isEmpty, then Seq",3,8717.445,216
+Max,1024,"Seq.isEmpty, then Seq",4,8682.289,216
+Max,1024,"Seq.isEmpty, then Seq",5,8665.179,216
+Max,1024,"Seq.isEmpty, then Seq",6,8651.133,216
+Max,1024,"Seq.isEmpty, then Seq",7,9586.688,216
+Max,1024,"Seq.isEmpty, then Seq",8,10872.473,216
+Max,1024,"Seq.isEmpty, then Seq",9,11071.723,216
+Max,1024,"Seq.isEmpty, then Seq",10,9115.339,216
+Max,1024,"Seq.isEmpty, then Seq",11,9393.938,216
+Max,1024,"Seq.isEmpty, then Seq",12,9557.643,216
+Max,1024,SeqEx,1,8644.581,120
+Max,1024,SeqEx,2,8884.515,120
+Max,1024,SeqEx,3,8011.118,120
+Max,1024,SeqEx,4,8484.227,120
+Max,1024,SeqEx,5,12363.017,120
+Max,1024,SeqEx,6,11428.808,120
+Max,1024,SeqEx,7,8920.690,120
+Max,1024,SeqEx,8,8756.759,120
+Max,1024,SeqEx,9,8701.879,120
+Max,1024,SeqEx,10,8242.552,120
+Max,1024,SeqEx,11,8673.371,120
+Max,1024,SeqEx,12,9014.000,120
+MinBy,1024,Seq,1,11076.184,96
+MinBy,1024,Seq,2,10483.714,96
+MinBy,1024,Seq,3,10331.165,96
+MinBy,1024,Seq,4,10490.969,96
+MinBy,1024,Seq,5,9893.274,96
+MinBy,1024,Seq,6,9483.185,96
+MinBy,1024,Seq,7,9631.412,96
+MinBy,1024,Seq,8,9241.228,96
+MinBy,1024,Seq,9,8791.484,96
+MinBy,1024,Seq,10,8354.027,96
+MinBy,1024,Seq,11,8392.126,96
+MinBy,1024,Seq,12,8314.706,96
+MinBy,1024,SeqEx,1,9662.578,120
+MinBy,1024,SeqEx,2,9078.517,120
+MinBy,1024,SeqEx,3,8978.928,120
+MinBy,1024,SeqEx,4,9162.596,120
+MinBy,1024,SeqEx,5,9174.512,120
+MinBy,1024,SeqEx,6,9287.422,120
+MinBy,1024,SeqEx,7,8883.655,120
+MinBy,1024,SeqEx,8,8349.650,120
+MinBy,1024,SeqEx,9,8929.690,120
+MinBy,1024,SeqEx,10,8654.161,120
+MinBy,1024,SeqEx,11,8653.973,120
+MinBy,1024,SeqEx,12,8457.725,120
+Average,1024,Seq,1,8455.448,96
+Average,1024,Seq,2,8580.648,96
+Average,1024,Seq,3,8439.230,96
+Average,1024,Seq,4,8155.356,96
+Average,1024,Seq,5,8079.479,96
+Average,1024,Seq,6,8105.348,96
+Average,1024,Seq,7,8430.977,96
+Average,1024,Seq,8,8604.191,96
+Average,1024,Seq,9,8014.382,96
+Average,1024,Seq,10,7985.706,96
+Average,1024,Seq,11,7849.107,96
+Average,1024,Seq,12,8181.153,96
+Average,1024,SeqEx,1,9266.756,120
+Average,1024,SeqEx,2,9147.220,120
+Average,1024,SeqEx,3,9124.033,120
+Average,1024,SeqEx,4,8903.194,120
+Average,1024,SeqEx,5,9300.967,120
+Average,1024,SeqEx,6,8881.129,120
+Average,1024,SeqEx,7,9375.863,120
+Average,1024,SeqEx,8,8965.756,120
+Average,1024,SeqEx,9,8570.139,120
+Average,1024,SeqEx,10,9105.851,120
+Average,1024,SeqEx,11,9061.549,120
+Average,1024,SeqEx,12,8378.695,120
