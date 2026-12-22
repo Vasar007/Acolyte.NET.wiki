@@ -17,12 +17,13 @@ A skip of 20 million items also worked on a stack of 256 KiB, in Debug and in Re
 ## Comparison with FSharp.Core
 
 A [generated comparison](https://raw.githubusercontent.com/wiki/Vasar007/Acolyte.NET/performance-optimization-and-bug-hunting/2026-12-22/fsharp-comparison.fs) runs each new function and its standard counterpart on the same source.
-The source records each read and its disposal. It can fail at each of these steps. A callback can also fail.
+The source records its start, each `MoveNext` and its disposal. It can fail at each of these steps. A callback can also fail.
 
 - 60,000 random inputs gave 451,263 comparisons with the seed 4300.
 - The inputs hold up to seven values, including NaN with both signs, both infinities and both zeros.
 - The results, the exceptions, the order of the reads and the disposal were the same with FSharp.Core 8.0.403 and 11.0.102.
 - The skip and append functions for lists and arrays also gave the expected items.
+- The comparison does not count successful reads of `Current`. The repository tests check that each item is read once.
 
 The sign of a computed NaN is the one exception. The compiler can swap the operands of an addition, so the comparison treats every computed NaN as equal.
 
