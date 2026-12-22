@@ -43,7 +43,7 @@ All five changed cases are faster at both sizes, and the ranges before and after
 An array copy still needs memory for its result. The change removes the extra buffers.
 
 `ListEx.appendSingleton` is the control case. Only its null check changed, which saves 24 bytes per call.
-Its time ranges overlap, so the time shows no difference.
+Its time ranges overlap, so this run shows no clear difference in time.
 A trial with `List.append` gave the same allocations and no clear gain, so the function stays as it is.
 
 ## Optional aggregates
