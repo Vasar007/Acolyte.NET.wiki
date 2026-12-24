@@ -11,6 +11,13 @@ The date is the start of the run. The wiki repository keeps its studies under `p
 | --- | --- | --- |
 | All runs | Findings, changes, measurements and open questions for Acolyte.NET. | [[Performance-Optimization-and-Bug-Hunting-Run-Report]] |
 
+## 2026-12-24
+
+| Source | Result | Page |
+| --- | --- | --- |
+| Everyday C# helpers for 4.3 | 60 of 94 calls are faster and none is slower. 49 calls allocate less. | [[Performance-Everyday-Helpers-43]] |
+| C# library for 4.3 | The review found deadlocks, double cleanup, lost data in checked casts and wrong results for special values. | [[Bug-Hunting-Core-43]] |
+
 ## 2026-12-22
 
 | Source | Result | Page |

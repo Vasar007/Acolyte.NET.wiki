@@ -1,11 +1,22 @@
 # Performance Optimization and Bug Hunting Run Report
 
 The review covered the cost of common collection operations and the failures that surface only on a second read, a replacement or a timeout.
+The [run of December 24](#run-of-2026-12-24) covers the C# library for 4.3.
 The [run of December 22](#run-of-2026-12-22) covers the F# functions for 4.3.
 The [run of December 20](#run-of-2026-12-20) covers resource ownership, expiry, lazy reads and atomic transitions.
 The [run of December 19](#run-of-2026-12-19) covers argument validation.
 The [run of December 15](#run-of-2026-12-15) includes a separate review of the test code.
 [[Performance-Optimization-and-Bug-Hunting]] lists the studies by date.
+
+## Run of 2026-12-24
+
+This run read all files of the C# library for 4.3.
+
+- [[Bug-Hunting-Core-43]] lists the errors in locks, cleanup, numbers, dates and parallel loops. It names the pull request for each one.
+- [[Performance-Everyday-Helpers-43]] compares 94 calls before and after [PR 375](https://github.com/Vasar007/Acolyte.NET/pull/375), [PR 376](https://github.com/Vasar007/Acolyte.NET/pull/376) and [PR 377](https://github.com/Vasar007/Acolyte.NET/pull/377).
+
+[PR 395](https://github.com/Vasar007/Acolyte.NET/pull/395) moves the repeatable checks into the build. Points that need a decision have an issue.
+These results describe a source build. They do not imply a package release.
 
 ## Run of 2026-12-22
 

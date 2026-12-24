@@ -2,6 +2,9 @@
 - **Performance Optimization and Bug Hunting**
   - [[Performance-Optimization-and-Bug-Hunting]]
   - [[Performance-Optimization-and-Bug-Hunting-Run-Report]]
+  - 2026-12-24
+    - [[Performance-Everyday-Helpers-43]]
+    - [[Bug-Hunting-Core-43]]
   - 2026-12-22
     - [[Performance-FSharp-43]]
     - [[Bug-Hunting-FSharp-43]]

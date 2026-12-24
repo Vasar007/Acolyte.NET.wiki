@@ -4,6 +4,8 @@ Welcome to the Acolyte.NET wiki!
 
 The review found lost dictionary entries, unnecessary timers and tests that passed even with a missing argument guard.
 
+- [[Performance-Everyday-Helpers-43]] compares the common C# helpers before and after 4.3.
+- [[Bug-Hunting-Core-43]] lists the corrected errors of the C# library for 4.3.
 - [[Performance-FSharp-43]] compares F# skip and append with 4.2.0 and measures the new functions for 4.3.
 - [[Bug-Hunting-FSharp-43]] explains a read after the end of a source.
 - [[Performance-Unified-Scope]] compares one scope with the earlier pair of APIs and tests two storage strategies.
