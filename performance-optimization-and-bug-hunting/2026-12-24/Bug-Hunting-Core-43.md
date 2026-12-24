@@ -9,7 +9,10 @@ A review of all library files found errors in locks, cleanup, dates, numbers, en
 - Asynchronous disposal returned to the thread of the caller. An application that blocked this thread waited forever.
 - `CancelIfFaulted` missed the failure of a pooled value task, so the other work continued.
 
-[PR 370](https://github.com/Vasar007/Acolyte.NET/pull/370) corrects all three. A set operation now copies the other set before it takes its own lock.
+[PR 370](https://github.com/Vasar007/Acolyte.NET/pull/370) corrects all three.
+Its first solution for the sets was not complete. It copied the other set too early, so a removed item came back in a rare order of events.
+[PR 403](https://github.com/Vasar007/Acolyte.NET/pull/403) reads both sets at one moment. If the lock of the other set is busy, the operation gives up its own lock and tries again.
+4.7 million comparisons of sets that are never equal gave no wrong answer, and 9.4 million crossed operations ended without a deadlock.
 
 ## Resources with the wrong owner
 
@@ -37,6 +40,7 @@ The [upgrade guide](https://github.com/Vasar007/Acolyte.NET/blob/master/Docs/Aco
 
 If the source of a loop failed, the loop ended while callbacks still ran. After a cancellation, it read the source to its end.
 [PR 394](https://github.com/Vasar007/Acolyte.NET/pull/394) gives all 40 overloads one rule: start no more callbacks, wait for the running ones, then report the failure of the source first.
+[PR 401](https://github.com/Vasar007/Acolyte.NET/pull/401) corrects one case of the `Safe` loops. They now keep the failure of a callback inside also after a canceled source.
 
 ## Method
 
